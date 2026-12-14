@@ -22,7 +22,16 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      "expo-router"
+      "expo-router",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Autorisez FindMe à accéder à vos photos pour illustrer les annonces.",
+          "cameraPermission": "Autorisez FindMe à utiliser votre appareil photo pour illustrer les annonces.",
+          "microphonePermission": false
+        }
+      ],
+      "expo-sqlite"
     ]
   }
 }

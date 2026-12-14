@@ -9,6 +9,7 @@ export const colors = {
   border: '#D9DEEA',
   paleBlue: '#E8EEFF',
   success: '#27805A',
+  danger: '#B42318',
 };
 
 export const spacing = {

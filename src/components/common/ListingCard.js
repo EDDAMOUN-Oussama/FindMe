@@ -1,7 +1,7 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors } from '../../constants/theme';
 
-export function ListingCard({ title, category, location, status, onPress }) {
+export function ListingCard({ title, category, location, status, photoUri, onPress }) {
   return (
     <Pressable
       accessibilityRole="button"
@@ -9,16 +9,20 @@ export function ListingCard({ title, category, location, status, onPress }) {
       onPress={onPress}
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}
     >
-      <View style={styles.imagePlaceholder}>
-        <View style={styles.imageMark} />
-      </View>
+      {photoUri ? (
+        <Image source={{ uri: photoUri }} style={styles.image} />
+      ) : (
+        <View style={styles.imagePlaceholder}>
+          <View style={styles.imageMark} />
+        </View>
+      )}
       <View style={styles.details}>
         <Text style={styles.category}>{category}</Text>
         <Text numberOfLines={1} style={styles.title}>{title}</Text>
         <Text numberOfLines={1} style={styles.location}>{location}</Text>
       </View>
-      <View style={[styles.status, status === 'Retrouvé' && styles.foundStatus]}>
-        <Text style={[styles.statusText, status === 'Retrouvé' && styles.foundStatusText]}>
+      <View style={[styles.status, ['Retrouvé', 'Restituée'].includes(status) && styles.foundStatus]}>
+        <Text style={[styles.statusText, ['Retrouvé', 'Restituée'].includes(status) && styles.foundStatusText]}>
           {status}
         </Text>
       </View>
@@ -46,6 +50,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderRadius: 14,
     backgroundColor: colors.paleBlue,
+  },
+  image: {
+    width: 72,
+    height: 76,
+    borderRadius: 14,
   },
   imageMark: {
     width: 24,

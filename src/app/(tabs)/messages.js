@@ -1,32 +1,80 @@
 import { router } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { PageHeading } from '../../components/common/PageHeading';
 import { Screen } from '../../components/common/Screen';
+import { AuthGate } from '../../components/common/AuthGate';
 import { colors } from '../../constants/theme';
-
-const conversations = [
-  { id: '1', name: 'Yassine B.', preview: 'Bonjour, je pense avoir retrouvé votre sac.', time: '10:42' },
-  { id: '2', name: 'Amira K.', preview: 'Merci pour votre réponse !', time: 'Hier' },
-];
+import { useAuth } from '../../context/AuthContext';
+import { getMyConversations } from '../../services/messageService';
 
 export default function MessagesScreen() {
+  const { user, loading: authLoading } = useAuth();
+  const userId = user?.id;
+  const [conversations, setConversations] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (authLoading || !userId) return undefined;
+
+    let active = true;
+    getMyConversations(userId)
+      .then((items) => {
+        if (active) setConversations(items);
+      })
+      .catch((fetchError) => {
+        if (active) setError(fetchError.message || 'Impossible de charger vos conversations.');
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [authLoading, userId]);
+
+  if (authLoading) {
+    return <Screen><ActivityIndicator color={colors.primary} /></Screen>;
+  }
+  if (!user) {
+    return (
+      <AuthGate
+        title="Messages"
+        description="Connectez-vous pour accéder à vos conversations."
+        returnTo="/(tabs)/messages"
+      />
+    );
+  }
+
   return (
     <Screen>
       <PageHeading title="Messages" subtitle="Échangez au sujet de vos annonces." />
+      {loading ? <ActivityIndicator color={colors.primary} /> : null}
+      {!loading && error ? <Text style={styles.feedback}>{error}</Text> : null}
+      {!loading && !error && !conversations.length ? (
+        <Text style={styles.feedback}>Vos conversations apparaîtront ici.</Text>
+      ) : null}
       <View style={styles.list}>
-        {conversations.map((conversation) => (
+        {!loading && !error && conversations.map((conversation) => (
           <Pressable
             key={conversation.id}
             accessibilityRole="button"
             onPress={() => router.push(`/conversation/${conversation.id}`)}
             style={styles.conversation}
           >
-            <View style={styles.avatar}><Text style={styles.avatarText}>{conversation.name[0]}</Text></View>
+            <View style={styles.avatar}><Text style={styles.avatarText}>{conversation.otherName[0]}</Text></View>
             <View style={styles.copy}>
-              <Text style={styles.name}>{conversation.name}</Text>
-              <Text numberOfLines={1} style={styles.preview}>{conversation.preview}</Text>
+              <Text style={styles.name}>{conversation.otherName}</Text>
+              <Text numberOfLines={1} style={styles.preview}>
+                {conversation.listings?.title || 'Annonce FindMe'}
+              </Text>
             </View>
-            <Text style={styles.time}>{conversation.time}</Text>
+            <Text style={styles.time}>
+              {conversation.updated_at
+                ? new Intl.DateTimeFormat('fr-FR', { timeStyle: 'short' }).format(new Date(conversation.updated_at))
+                : ''}
+            </Text>
           </Pressable>
         ))}
       </View>
@@ -77,5 +125,9 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     color: colors.muted,
     fontSize: 11,
+  },
+  feedback: {
+    color: colors.muted,
+    textAlign: 'center',
   },
 });

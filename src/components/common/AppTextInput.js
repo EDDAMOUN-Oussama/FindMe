@@ -10,6 +10,11 @@ export function AppTextInput({
   keyboardType = 'default',
   autoCapitalize = 'sentences',
   multiline = false,
+  autoComplete,
+  textContentType,
+  returnKeyType,
+  onSubmitEditing,
+  maxLength,
 }) {
   return (
     <View style={styles.field}>
@@ -17,13 +22,18 @@ export function AppTextInput({
       <TextInput
         accessibilityLabel={label || placeholder}
         autoCapitalize={autoCapitalize}
+        autoComplete={autoComplete}
         keyboardType={keyboardType}
+        maxLength={maxLength}
         multiline={multiline}
         onChangeText={onChangeText}
+        onSubmitEditing={onSubmitEditing}
         placeholder={placeholder}
         placeholderTextColor={colors.muted}
+        returnKeyType={returnKeyType}
         secureTextEntry={secureTextEntry}
         style={[styles.input, multiline && styles.multiline]}
+        textContentType={textContentType}
         value={value}
       />
     </View>
