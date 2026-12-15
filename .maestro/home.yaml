@@ -1,0 +1,5 @@
+appId: ${APP_ID}
+---
+- launchApp
+- assertVisible: "Trouvez vos objets"
+- assertVisible: "Annonces récentes"

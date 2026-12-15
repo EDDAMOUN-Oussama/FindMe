@@ -8,9 +8,11 @@
     "scheme": "findme",
     "userInterfaceStyle": "light",
     "ios": {
+      "bundleIdentifier": "com.assabir.findme",
       "supportsTablet": true
     },
     "android": {
+      "package": "com.assabir.findme",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",

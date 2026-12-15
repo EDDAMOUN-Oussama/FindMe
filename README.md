@@ -48,3 +48,11 @@ npm start
 ```
 
 Exécutez `npm run lint` pour vérifier le code. L’authentification par e-mail peut demander à l’utilisateur de confirmer son adresse avant la première connexion, selon le réglage de Supabase Auth.
+
+## Tests
+
+Exécutez `npm test` ou `npm run test:unit` pour lancer les tests unitaires Jest. Les tests de services utilisent un mock de Supabase et ne vérifient pas les politiques RLS du projet distant.
+
+Pour les tests d’intégration, configurez `.env.test` à partir de `.env.test.example` avec un projet Supabase réservé aux tests, puis lancez `npm run test:integration`. La suite vérifie le flux public et le refus d’un appel anonyme au RPC de modération ; elle ne modifie aucune donnée.
+
+Pour le test système, installez Maestro et l’application sur un simulateur/émulateur ou appareil, puis lancez `npm run test:system -- -e APP_ID=<identifiant-application> .maestro/home.yaml`. Voir [.maestro/README.md](./.maestro/README.md) et [tests/integration/README.md](./tests/integration/README.md) pour les prérequis.
