@@ -60,7 +60,7 @@ export function AuthProvider({ children }) {
     });
 
     const linkingSubscription = Linking.addEventListener('url', ({ url }) => {
-      handleAuthUrl(url);
+      void handleAuthUrl(url);
     });
     Linking.getInitialURL()
       .then((url) => (url ? handleAuthUrl(url) : undefined))

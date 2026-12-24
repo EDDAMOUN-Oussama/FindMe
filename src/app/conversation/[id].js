@@ -40,7 +40,7 @@ export default function ConversationScreen() {
         if (active) setLoading(false);
       }
     };
-    load();
+    void load();
 
     const channel = supabase
       .channel(`conversation-${conversationId}`)
@@ -66,7 +66,15 @@ export default function ConversationScreen() {
 
     return () => {
       active = false;
-      supabase.removeChannel(channel);
+      supabase.removeChannel(channel)
+        .then((status) => {
+          if (status !== 'ok') {
+            console.warn('Impossible de fermer le canal de conversation.', status);
+          }
+        })
+        .catch((cleanupError) => {
+          console.warn('Impossible de fermer le canal de conversation.', cleanupError);
+        });
     };
   }, [authLoading, conversationId, loadMessages, userId]);
 

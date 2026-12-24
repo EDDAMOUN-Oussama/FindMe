@@ -27,7 +27,15 @@ export default function RegisterScreen() {
       Alert.alert('Nom invalide', 'Saisissez votre nom (100 caractères maximum).');
       return;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+    const at = cleanEmail.indexOf('@');
+    const dot = cleanEmail.indexOf('.', at + 2);
+    if (
+      /\s/.test(cleanEmail) ||
+      at <= 0 ||
+      at !== cleanEmail.lastIndexOf('@') ||
+      dot === -1 ||
+      dot === cleanEmail.length - 1
+    ) {
       Alert.alert('Adresse e-mail invalide', 'Vérifiez votre adresse e-mail.');
       return;
     }
