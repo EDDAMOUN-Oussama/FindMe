@@ -43,7 +43,7 @@ export default function ModeratorScreen() {
       .then((result) => {
         if (active) {
           setAllowed(result);
-          if (result) loadReports();
+          if (result) void loadReports();
         }
       })
       .catch((roleError) => {
